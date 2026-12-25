@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Envy-free decompositions of random assignments need not exist"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Kawase, Suksompong, Sumita and Yokoi asked whether every random assignment that is envy-free in the sense of stochastic
+  dominance can be drawn such that every agent envies every other agent with probability at most 1/2. Li, He and Li
+  conjectured this. This repository has a note with a counterexample with 19 agents. For many agents the probability can
+  be forced close to 5/8, and for every number of agents there is a draw that keeps all these probabilities at most
+  1/2 + 1/(2 pi). Two programs check the example and test the proofs. Not peer reviewed. The programs are under the MIT
+  License. The note, the text and the data are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - random assignment
+  - envy-freeness
+  - stochastic dominance
+  - bistochastic matrix
+  - maximum entropy

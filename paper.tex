@@ -1,0 +1,323 @@
+% Envy-free decompositions of random assignments need not exist. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Envy-free decompositions of random assignments need not exist}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.4in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{conjecture}{Conjecture}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\RR}{\mathbb{R}}
+
+\title[Envy-free decompositions need not exist]{Envy-free decompositions of random assignments need not exist}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{91B32, 91B14, 15A15, 60C05}
+\keywords{random assignment, envy-freeness, stochastic dominance, bistochastic matrix, maximum entropy, permanent}
+
+\begin{document}
+
+\begin{abstract}
+Let $n$ agents with strict preferences receive $n$ objects by a lottery, and let the bistochastic matrix $P$ of the probabilities be envy-free in the
+sense of stochastic dominance. Many lotteries have the same matrix $P$. Kawase, Suksompong, Sumita and Yokoi asked whether there is always one in
+which every agent prefers the object of any given other agent with probability at most $1/2$. This is known for $n\le4$, and Li, He and Li conjectured it for all $n$. We
+give a counterexample with $n=19$. In every lottery for its matrix some agent envies some other agent with probability at least
+$68/135$. For large $n$ there are matrices for which this probability is at least $5/8-\varepsilon$ in every lottery. In the
+other direction, for every $n$ and every such matrix there is a lottery in which all these probabilities are at most
+$\frac12+\frac1{2\pi}<0.6592$. If $P$ has no zeros, the lottery of maximum entropy has this property. Before, no bound below $1$ was known that holds for
+all $n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+There are $n$ agents and $n$ objects, for example guests and hotel rooms. Every agent has a strict order of preference on the objects and gets exactly
+one of them. To be fair one draws lots. Such a lottery is usually described by its \emph{assignment matrix} $P$. The entry $P_{io}$ is the probability that agent $i$ gets
+object $o$. The matrix is \emph{bistochastic}: the entries are nonnegative, and all rows and columns have the sum $1$. By the theorem of Birkhoff and von Neumann
+every bistochastic matrix belongs to some lottery: there is a random bijection $\sigma$ from the agents to the objects such that $\sigma(i)=o$ has probability $P_{io}$ for all $i$ and $o$. Such a random bijection
+is called a \emph{decomposition} of $P$. In general there are many of them.
+
+An assignment matrix is \emph{SD-envy-free} \cite{BM} if no agent wants to exchange its row for the row of another agent, in the sense of stochastic dominance: for all agents $i$ and $j$
+and all $k$, the $k$ objects that $i$ likes best have in row $i$ at least the same total probability as in row $j$. This is a property of the matrix alone. What happens after the
+draw also depends on the decomposition. The following example is from \cite{KSSY}.
+
+\smallskip
+\noindent\emph{Example.} Three agents have the same order $a\succ b\succ c$, and all entries of $P$ are $1/3$. This matrix is SD-envy-free. One decomposition draws one of the three assignments
+$(a,b,c)$, $(b,c,a)$, $(c,a,b)$, where the $k$-th letter is the object of agent $k$. In the last two of them agent $1$ prefers the object of agent $3$ to its own, so agent $1$
+envies agent $3$ with probability $2/3$. Another decomposition draws one of all six assignments. Then every agent envies every other agent with probability $1/2$.
+\smallskip
+
+We say that agent $i$ \emph{envies} agent $j$ in an assignment $\sigma$ if $i$ prefers $\sigma(j)$ to $\sigma(i)$. Kawase, Suksompong, Sumita and Yokoi \cite{KSSY} call a decomposition \emph{envy-free} if every agent
+envies every other agent with probability at most $1/2$. One cannot ask for less than $1/2$, because of two agents with the same order one always envies the other. They found such
+decompositions for every SD-envy-free matrix if $n\le3$ or if there are at most two different orders, and called it an intriguing question whether they always exist. Li, He and Li \cite{LHL} proved
+this for $n=4$, for $n=5$ with at most four different orders, for matrices with at most two different rows, and in further cases. A computer search with up to seven agents found no counterexample.
+
+\begin{conjecture}[Li, He, Li {\cite[Conjecture 4.5]{LHL}}]
+For every $n$ and all preferences, every SD-envy-free assignment matrix has an envy-free decomposition.
+\end{conjecture}
+
+For a matrix $P$ and given preferences let $t^*(P)$ be the least possible value, over all decompositions of $P$, of the largest probability with which one agent envies another.
+
+\begin{theorem}\label{thm:example}
+The conjecture is false. There are preferences of $19$ agents and an SD-envy-free assignment matrix $P$ with $t^*(P)\ge68/135>1/2$. All entries of $P$ are multiples of $1/10$.
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+For every $\varepsilon>0$ and all sufficiently large $n$ there are preferences of $n$ agents and an SD-envy-free assignment matrix $P$ with $t^*(P)\ge5/8-\varepsilon$.
+\end{theorem}
+
+\begin{theorem}\label{thm:upper}
+For every $n$ and all preferences, every SD-envy-free assignment matrix $P$ has $t^*(P)\le\frac12+\frac1{2\pi}<0.6592$. If all entries of $P$ are positive, then in the
+decomposition of maximum entropy no envy probability is larger than $\frac12+\frac1{2\pi}$.
+\end{theorem}
+
+The bound $t^*(P)\le(n-1)/n$ is in \cite{KSSY}. It tends to $1$, and Li, He and Li noted that no bound $\alpha<1$ was known that holds for all $n$ \cite[Section 8]{LHL}. They also gave a matrix with four agents for which the decomposition of maximum entropy has an envy probability of $25/48$. Let
+$\Lambda$ be the supremum of $t^*(P)$ over all $n$, all preferences and all SD-envy-free $P$. The theorems give $0.625\le\Lambda\le0.6592$.
+
+In Theorems~\ref{thm:example} and~\ref{thm:lower} it is enough to find one $n$. To get an example with one more agent, add an agent who gets a new object with probability $1$. The new agent likes this object best, and all others like it least. This does not change $t^*(P)$.
+
+The idea of the examples is to force a few agents to share one random bit: either all of them get an object of a first kind, or all of them get an object of a second kind. In the first case they envy each other much more than in the second case, and the preferences can be chosen such that no choice of the remaining randomness makes up for this.
+
+\section{The example}\label{sec:example}
+
+We call the agents $A,B,C,D,E$ \emph{main agents}. The $19$ objects are
+\[
+ a_0,a_1,a_2,a_3,a_4,\quad b_0,b_1,b_2,b_3,\quad c_0,c_1,c_3,\quad d_0,d_1,d_3,\quad e_0,e_1,e_3,e_4 .
+\]
+A main agent gets only objects with its own letter. It gets each of $b_3,c_1,c_3,d_1,d_3,e_1$ with probability $2/5$ and each of its other objects with probability $1/5$. An object is \emph{low} if its
+index is at most $2$, and \emph{high} if the index is $3$ or $4$. The other $14$ agents form five groups:
+\begin{itemize}
+\item $T_1$: four agents, each gets $a_3,a_4,b_0,b_1,b_2$ with probability $\frac15$ each;
+\item $T_2$, $T_3$, $T_4$: two agents each, who get $c_0,c_1,b_3$, or $d_0,d_1,c_3$, or $e_0,e_1,d_3$, with the probabilities $\frac25,\frac3{10},\frac3{10}$ in this order;
+\item $T_5$: four agents, each gets $e_3,e_4,a_0,a_1,a_2$ with probability $\frac15$ each.
+\end{itemize}
+All rows and columns have the sum $1$. The agents of the groups like the objects of their own row best, in the order given here. The lists of the main agents are in Table~\ref{tab:lists}. All other objects come behind the listed ones in any order.
+
+\begin{table}[t]
+\caption{Preferences of the main agents, best first. The bars separate sets that we call blocks.}\label{tab:lists}
+\begin{tabular}{l@{\qquad}l}
+\toprule
+$A$ & $a_1\,a_2\mid b_3\,c_3\,d_3\mid a_3\,a_4\mid b_0\,b_2\,c_1\,d_1\mid a_0\mid b_1\,c_0\,d_0$\\
+$B$ & $b_1\,b_2\mid c_3\,d_3\,e_3\,e_4\mid b_3\mid c_1\,d_1\,e_1\mid b_0\mid c_0\,d_0\,e_0$\\
+$C$ & $c_3\mid a_0\,a_2\,b_0\,b_2\mid c_0\mid a_1\,b_1\mid c_1$\\
+$D$ & $d_1\mid a_3\,a_4\,b_3\,e_3\,e_4\mid d_3\mid a_0\,a_1\,b_0\,b_2\,e_1\mid d_0\mid a_2\,b_1\,e_0$\\
+$E$ & $e_1\mid b_3\,c_3\mid e_3\,e_4\mid b_0\,b_1\,c_1\mid e_0\mid b_2\,c_0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{The total probability of the first one, two, three and four blocks of each list in the rows of all agents, as four digits. For example, $0336$ stands for $0,\,0.3,\,0.3,\,0.6$. The main agent to whom the list belongs is in bold. Under $T_1,\dots,T_5$ there are the numbers of each single agent of the group.}\label{tab:dominance}
+\begin{tabular}{ccccccccccc}
+\toprule
+list & $A$ & $B$ & $C$ & $D$ & $E$ & $T_1$ & $T_2$ & $T_3$ & $T_4$ & $T_5$\\
+\midrule
+$A$ & $\mathbf{4488}$ & $0448$ & $0448$ & $0448$ & $0000$ & $0048$ & $0336$ & $0336$ & $0333$ & $4444$\\
+$B$ & $0000$ & $\mathbf{4488}$ & $0448$ & $0448$ & $0448$ & $4444$ & $0036$ & $0336$ & $0336$ & $0444$\\
+$C$ & $0446$ & $0446$ & $\mathbf{4466}$ & $0000$ & $0000$ & $0446$ & $0044$ & $3333$ & $0000$ & $0446$\\
+$D$ & $0448$ & $0448$ & $0000$ & $\mathbf{4488}$ & $0448$ & $0448$ & $0333$ & $3333$ & $0036$ & $0448$\\
+$E$ & $0000$ & $0448$ & $0448$ & $0000$ & $\mathbf{4488}$ & $0004$ & $0336$ & $0333$ & $3333$ & $0044$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip\noindent\emph{The matrix is SD-envy-free.} We have to compare, for every beginning of the list of an agent $X$, the probability that $X$ gets one of these objects with the probability that another agent gets one of
+them. Let $X$ be a main agent. Table~\ref{tab:dominance} has these numbers for the ends of the first four blocks, and after the fifth block the number of $X$ is $1$. Within a block of foreign objects the number of $X$ does not change, and the other
+numbers grow up to their value at the end. If a block of own objects has two elements, then nobody gets one of them with a larger probability than $X$. So it is enough to look at the table. There the
+digits in bold are at least as large as all other digits at the same place in their row.
+
+Now let $X$ be in $T_1$ or $T_5$. No other agent gets one of the first five objects of $X$ with a probability larger than $1/5$. For $X$ in $T_2$ the numbers for the first one, two and three objects are $0.4,\,0.7,\,1$. The agent $C$ has $0.2,\,0.6,\,0.6$, and $B$ has
+$0,\,0,\,0.4$. The groups $T_3$ and $T_4$ are the same with other letters.
+
+\medskip\noindent\emph{One common random bit.} Take any decomposition. The four agents of $T_1$ get four of the five objects $a_3,a_4,b_0,b_1,b_2$. The fifth object goes to $A$ or to $B$, since nobody else can get it. Hence $A$ gets a
+high object if and only if $B$ gets a high object. In the same way $T_2$ connects $B$ and $C$, $T_3$ connects $C$ and $D$, and $T_4$ connects $D$ and $E$. So with probability $1$ either all five main agents get high objects, or
+all five get low objects. We call these events \emph{high} and \emph{low}. Their probabilities are $2/5$ and $3/5$.
+
+\medskip\noindent\emph{The envy probabilities.} Let $x_0$ be the object with index $0$ of the main agent $X$. Behind $x_0$ in the list of $X$ there is a block with exactly one low object of each other main agent whose objects are in the list. We write $X\to y_i$ if $y_i$ is in this block. So there are $13$ such relations:
+\begin{gather*}
+A\to b_1,\ c_0,\ d_0;\qquad B\to c_0,\ d_0,\ e_0;\qquad C\to a_1,\ b_1;\qquad D\to a_2,\ b_1,\ e_0;\qquad E\to b_2,\ c_0 .
+\end{gather*}
+We write $[X=k]$ for the event that $X$ gets its object with index $k$. In every decomposition we have
+\begin{equation}\label{eq:envy}
+  \PP(X\text{ envies }Y)=\tfrac35-\PP[X=0,\,Y=i]\qquad\text{for each relation }X\to y_i .
+\end{equation}
+To see this, let first $X\ne C$. In the event high, the high objects of $Y$ are in an earlier block than those of $X$, so $X$ envies $Y$. In the event low, $X$ does not envy $Y$ if it gets an object of its first block. If it gets $x_0$, then it envies $Y$
+unless $Y$ gets $y_i$, because the other low objects of $Y$ are in the fourth block. Together this is $\frac25+\frac15-\PP[X=0,Y=i]$. Now let $X=C$. In the event high, $C$ gets $c_3$ and envies nobody. In the event low, $C$ envies $Y$ if it gets $c_1$, because all low objects of $Y$ are in earlier blocks. If it gets $c_0$,
+then it envies $Y$ unless $Y$ gets $y_i$. Again this is $\frac25+\frac15-\PP[C=0,Y=i]$.
+
+\medskip\noindent\emph{There is no envy-free decomposition.} Suppose that there is one. By \eqref{eq:envy} we have $\PP[X=0,Y=i]\ge\frac1{10}$ for each of the $13$ relations $X\to y_i$. On the other hand, each of the events $[X=0]$ and $[B=1]$ has probability
+$\frac15$. In the following, relations between events hold up to events of probability $0$.
+
+From $B\to c_0$ and $C\to b_1$ we get $\PP[C=0,B=0]\ge\frac1{10}$ and $\PP[C=0,B=1]\ge\frac1{10}$. These events are disjoint parts of $[C=0]$, so both have probability $\frac1{10}$, and $B\in\{0,1\}$ on $[C=0]$. We use this argument five times:
+\begin{enumerate}
+\item[(a)] $B\in\{0,1\}$ on $[C=0]$, from $B\to c_0$ and $C\to b_1$;
+\item[(b)] $B\in\{0,1\}$ on $[D=0]$, from $B\to d_0$ and $D\to b_1$;
+\item[(c)] $B\in\{0,2\}$ on $[E=0]$, from $B\to e_0$ and $E\to b_2$;
+\item[(d)] $A\in\{0,1\}$ on $[C=0]$, from $A\to c_0$ and $C\to a_1$;
+\item[(e)] $A\in\{0,2\}$ on $[D=0]$, from $A\to d_0$ and $D\to a_2$.
+\end{enumerate}
+In each case both values occur with probability exactly $\frac1{10}$ on the event.
+
+Let $M=[E=0,B=0]$, an event of probability $\frac1{10}$. From $E\to c_0$ we get $\PP[E=0,C=0]\ge\frac1{10}$. By (a) and (c) we have $B=0$ on $[E=0,C=0]$. So this event is contained in $M$ and in $[C=0,B=0]$. All three have probability $\frac1{10}$, so they are equal. In the same way $D\to e_0$, (b) and (c) give $M=[E=0,D=0]=[D=0,B=0]$. So
+$C=D=0$ on $M$, and by (d) and (e) also $A=0$ on $M$. Since $[C=0,A=0]$ and $[D=0,A=0]$ have probability $\frac1{10}$ as well, both are equal to $M$.
+
+Now consider the three events $[C=0]\setminus M$, $[D=0]\setminus M$ and $[A=0,B=1]$.
+The first two have probability $\frac1{10}$, and the third has probability at least $\frac1{10}$, because $A\to b_1$. By (a) and (d) we have $B=1$ and $A=1$ on the first event. By (b) and (e) we have $B=1$ and $A=2$ on the second. On the third we have $B=1$ and $A=0$. So the three events are disjoint, and
+$\PP[B=1]\ge\frac3{10}$. This contradicts $\PP[B=1]=\frac15$. So the conjecture is false.
+
+\medskip\noindent\emph{The bound $68/135$.} We write $XY$ for the indicator of the event that $X$ envies $Y$, and consider the weighted sum
+\[
+ Z=AB+AC+AD+2(BC+BD+BE)+2\,CA+3\,CB+2\,DA+3\,DB+2\,DE+4\,EB+2\,EC .
+\]
+The weights have the sum $27$. We show that the mean of $Z$ is at least $68/5$ in every decomposition. Then one of the $13$ envy probabilities is at least $\frac1{27}\cdot\frac{68}5=\frac{68}{135}$.
+
+We give values to the objects of the main agents: $8,5,5,22,22$ to $a_0,\dots,a_4$, the values $6$ and $-1$ to $b_0$ and $b_1$, the values $-4,3,2$ to $c_0,d_0,e_0$, and $0$ to all others. Let $V$ be the sum of the values of the five objects that the main agents get. In every decomposition the mean of $V$ is
+$\frac15(62+5-4+3+2)=\frac{68}5$. So it is enough that $Z\ge V$ in every assignment that can occur. In the event high we have $Z=27-5=22=V$. In the event low let $c,d,e\in\{0,1\}$ be the indicators of $[C=0]$, $[D=0]$ and $[E=0]$. Then $Z$ is
+\begin{multline*}
+ [A=0]\bigl([B\ne1]+(1-c)+(1-d)\bigr)+2[B=0](3-c-d-e)+c\bigl(2[A\ne1]+3[B\ne1]\bigr)+5(1-c)\\
+ +d\bigl(2[A\ne2]+3[B\ne1]+2(1-e)\bigr)+e\bigl(4[B\ne2]+2(1-c)\bigr),
+\end{multline*}
+where a bracket is $1$ if the condition holds and $0$ otherwise. Table~\ref{tab:difference} shows $Z-V$ in all cases. No entry can be negative. This completes the proof of Theorem~\ref{thm:example}.
+
+\begin{table}[t]
+\caption{The difference $Z-V$ in the event low.}\label{tab:difference}
+\begin{tabular}{c@{\qquad}ccc@{\qquad}ccc}
+\toprule
+ & \multicolumn{3}{c}{$e=0$} & \multicolumn{3}{c}{$e=1$}\\
+ & $B=0$ & $B=1$ & $B=2$ & $B=0$ & $B=1$ & $B=2$\\
+\midrule
+$A=0$ & $c+d$ & $0$ & $3c+3d$ & $2-c-d$ & $4-2c-2d$ & $c+d$\\
+$A=1$ & $2d$ & $1-c+d$ & $2c+4d$ & $2-2c$ & $5-3c-d$ & $2d$\\
+$A=2$ & $2c$ & $1+c-d$ & $4c+2d$ & $2-2d$ & $5-c-3d$ & $2c$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Many agents}\label{sec:many}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $m\ge1$ and $r\ge4$. The main agents are $k_1,\dots,k_r$, and all indices of agents are read modulo $r$. Each $k_s$ has $2m$ low objects and $2m$ high objects and gets each of them with probability $1/(4m)$. Let $V_s$ be the set of the high objects of $k_s$ and the low objects
+of $k_{s+1}$. For every $s$ there are $4m-1$ further agents who get each of the $4m$ objects in $V_s$ with probability $1/(4m)$. So there are $n=4mr$ agents and objects, and the matrix is bistochastic. As in Section~\ref{sec:example}, in every decomposition all main agents get high objects or all get
+low objects, and both events have probability $1/2$.
+
+The further agents like the objects of their own row best. For a main agent $k_s$ we arrange its objects as a list $\ell_s$ of length $4m$: first $m$ low objects, then all $2m$ high objects, then the other $m$ low objects. For every $t\notin\{s-1,s,s+1\}$ we arrange the objects of $k_t$ as a list $\ell_{s,t}$: first the $2m$ high
+objects in some order, then the $2m$ low objects in some order. The preferences of $k_s$ are: the first object of $\ell_s$, then the first objects of all lists $\ell_{s,t}$, then the second object of $\ell_s$, then the second objects of all lists $\ell_{s,t}$, and so on. All other objects come at the end.
+
+This is SD-envy-free. For the further agents it is clear, because nobody gets one of the objects in $V_s$ with a probability larger than $1/(4m)$. Now take a beginning of the preferences of $k_s$ that contains exactly $k<4m$ objects of $\ell_s$. It contains at most $k$ objects of each list $\ell_{s,t}$. It also contains at most $k$ objects of each set $V_{s'}$. If $k_{s'}$ and $k_{s'+1}$ both have lists, these are at most $\min(k,2m)$ high
+objects of $k_{s'}$ and at most $\max(0,k-2m)$ low objects of $k_{s'+1}$. If only one of them has a list, or if one of them is $k_s$, there are not more. So nobody gets an object of this beginning with a larger probability than $k/(4m)$, the probability for $k_s$.
+
+Now we choose the lists $\ell_{s,t}$ at random: the orders of their high parts and of their low parts are uniformly random and independent. Fix an assignment, and let $k_s$ get the object number $k$ of $\ell_s$. Agent $k_s$ envies $k_t$ if and only if the object of $k_t$ is one of the first $k-1$ objects of $\ell_{s,t}$. If the main agents get high objects, then $m<k\le3m$, and this happens with probability
+$\min(k-1,2m)/(2m)$ over the choice of the lists. If they get low objects, the probability is $0$ for $k\le m$ and $(k-1-2m)/(2m)$ for $k>3m$. In a decomposition all $4m$ values of $k$ are equally likely. The mean of these probabilities is
+\[
+ \frac1{8m^2}\biggl(\,\sum_{k=m+1}^{2m}(k-1)+m\cdot2m+\sum_{k=3m+1}^{4m}(k-1-2m)\biggr)=\frac{5m^2-m}{8m^2}=\frac58-\frac1{8m} .
+\]
+
+Let $\delta>0$. There are $r(r-3)$ pairs $(s,t)$ with a list $\ell_{s,t}$. For a fixed assignment let $S$ be the number of those pairs for which $k_s$ envies $k_t$. The lists of different pairs are independent. So by Hoeffding's inequality \cite{Ho} the probability that $S$ is smaller than its mean by more than $\delta r(r-3)$ is at most
+$\exp(-2\delta^2r(r-3))$. The main agents can get their objects in at most $2(2m)^r$ ways. If $r$ is so large that $2(2m)^r\exp(-2\delta^2r(r-3))<1$, then we can fix the lists such that $S$ is at least its mean minus $\delta r(r-3)$ for all these ways at once. Then in every decomposition the mean of the $r(r-3)$ envy probabilities is at least
+$\frac58-\frac1{8m}-\delta$, and one of them is at least as large. We take $m\ge1/(4\varepsilon)$ and $\delta=\varepsilon/2$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Suppose first that all entries of $P$ are positive. Let $\pi(\sigma)$ be the probability of the bijection $\sigma$ in a decomposition of $P$. The decomposition of maximum entropy is the one for which $-\sum_\sigma\pi(\sigma)\log\pi(\sigma)$ is largest. It has product form \cite[Section 5.2]{LHL}: there is a matrix $W$ with positive entries such that $\pi(\sigma)$ is proportional to $\prod_kW_{k\sigma(k)}$.
+
+Fix two agents $i\ne j$. For $x,y\in\RR^n$ let $\langle x,y\rangle$ be the permanent of the matrix with the rows $x$, $y$ and the rows of $W$ that belong to the other $n-2$ agents. This is a symmetric bilinear form. For the unit vectors we have $\langle\mathbf e_a,\mathbf e_a\rangle=0$ and $\langle\mathbf e_a,\mathbf e_b\rangle>0$ for $a\ne b$. Let $u$ be the
+row of $W$ of agent $i$, and let $v$ be the row of agent $j$, divided by a constant such that $\langle u,v\rangle=1$. Then the probability that $i$ gets $a$ and $j$ gets $b$ is $\langle u_a\mathbf e_a,v_b\mathbf e_b\rangle$.
+
+We need one deep fact, \emph{Alexandrov's inequality} \cite[Chapter 12]{LW}, \cite[Theorem 2.4]{Li}: if $x$ has positive coordinates and $y\in\RR^n$ is arbitrary, then $\langle x,y\rangle^2\ge\langle x,x\rangle\langle y,y\rangle$. Put $\alpha=\langle u,u\rangle>0$ and $\beta=\langle v,v\rangle>0$. Let $u^\perp$ be the space of all $y$ with $\langle u,y\rangle=0$. By the inequality $\langle y,y\rangle\le0$ for
+$y\in u^\perp$, and the same holds for $v^\perp$. We write $|y|=\sqrt{-\langle y,y\rangle}$ for $y$ in one of these two spaces. On each of them $-\langle\cdot,\cdot\rangle$ is a positive semidefinite form, so the Cauchy-Schwarz inequality holds.
+
+\medskip\noindent\emph{Step 1.} Number the objects $1,\dots,n$ in the order of agent $i$, the best one first. Let $p_a=\langle u_a\mathbf e_a,v\rangle$ and $q_b=\langle u,v_b\mathbf e_b\rangle$ be the entries of the rows $i$ and $j$ of $P$. Let $f_a=u_a\mathbf e_a/p_a$ and $g_b=v_b\mathbf e_b/q_b$. Then
+\begin{equation}\label{eq:norm}
+ \langle f_a,v\rangle=\langle u,g_b\rangle=1,\quad\sum_ap_af_a=u,\quad\sum_bq_bg_b=v,\quad\langle f_a,f_a\rangle=\langle g_b,g_b\rangle=0 .
+\end{equation}
+For $0\le z<1$ let $f(z)=f_a$ if $p_1+\dots+p_{a-1}\le z<p_1+\dots+p_a$, let $g(z)=g_b$ if $q_1+\dots+q_{b-1}\le z<q_1+\dots+q_b$, and let $G(z)=\int_0^zg$. Agent $i$ envies $j$ if they get objects $a$ and $b$ with $b<a$. This has the probability $\sum_ap_a\langle f_a,\sum_{b<a}q_bg_b\rangle$. If $f(z)=f_a$, then $z\ge p_1+\dots+p_{a-1}\ge q_1+\dots+q_{a-1}$,
+because $P$ is SD-envy-free. So $G(z)-\sum_{b<a}q_bg_b$ is a combination of unit vectors with nonnegative coefficients, and
+\begin{equation}\label{eq:integral}
+ \PP(i\text{ envies }j)\le\int_0^1\langle f(z),G(z)\rangle\,dz .
+\end{equation}
+
+\medskip\noindent\emph{Step 2.} Let $H(z)=\int_0^zf-zu$ and $N(z)=G(z)-zv$. These are piecewise linear curves with $H(0)=H(1)=N(0)=N(1)=0$. By \eqref{eq:norm} we have $\langle H(z),v\rangle=z-z=0$ and $\langle u,N(z)\rangle=0$. So $H(z)$ and $H'(z)$ are in $v^\perp$, and $N(z)$ and $N'(z)$ are in $u^\perp$. With $f=u+H'$ and $G=zv+N$ we get
+\[
+ \int_0^1\langle f,G\rangle\,dz=\int_0^1\bigl(z+\langle H',N\rangle\bigr)\,dz=\frac12+\int_0^1\langle H',N\rangle\,dz .
+\]
+
+\medskip\noindent\emph{Step 3.} By \eqref{eq:norm} we have $\int_0^1|H'|^2=-\int_0^1\langle f-u,f-u\rangle=2\langle u,u\rangle-\langle u,u\rangle=\alpha$, and in the same way $\int_0^1|N'|^2=\beta$.
+
+\medskip\noindent\emph{Step 4.} For $x\in v^\perp$ and $y\in u^\perp$ we have $|\langle x,y\rangle|\le|x||y|/\sqrt{\alpha\beta}$. To see this, let $t=\langle y,v\rangle/\beta$ and $y'=y-tv$. Then $y'\in v^\perp$, $\langle x,y\rangle=\langle x,y'\rangle$ and $|y'|^2=|y|^2+\langle y,v\rangle^2/\beta$. The vector $w=v-u/\alpha$ is in $u^\perp$ and has $|w|^2=1/\alpha-\beta$. So
+$\langle y,v\rangle^2=\langle y,w\rangle^2\le|y|^2(1/\alpha-\beta)$, and hence $|y'|^2\le|y|^2/(\alpha\beta)$. Now use the Cauchy-Schwarz inequality for $x$ and $y'$ in $v^\perp$.
+
+\medskip\noindent\emph{Step 5.} Let $c=\int_0^1N$. This is a vector in $u^\perp$. Since $\int_0^1H'=0$, we have $\int_0^1\langle H',N\rangle=\int_0^1\langle H',N-c\rangle$. Wirtinger's inequality \cite[Section 7.7]{HLP} for the closed curve $N$ says that $\int_0^1|N-c|^2\le\frac1{4\pi^2}\int_0^1|N'|^2$. With Steps 3 and 4 we get
+\[
+ \int_0^1\langle H',N\rangle\,dz\le\frac1{\sqrt{\alpha\beta}}\Bigl(\int_0^1|H'|^2\Bigr)^{1/2}\Bigl(\int_0^1|N-c|^2\Bigr)^{1/2}\le\frac1{\sqrt{\alpha\beta}}\cdot\sqrt\alpha\cdot\frac{\sqrt\beta}{2\pi}=\frac1{2\pi} .
+\]
+Together with \eqref{eq:integral} and Step 2 this proves the theorem for matrices without zeros.
+
+\medskip\noindent\emph{Matrices with zeros.} Let $P$ be any SD-envy-free matrix, and let $J$ be the matrix with all entries $1$. For $0<\eta<1$ the matrix $(1-\eta)P+\eta J/n$ is SD-envy-free and has no zeros. So it has a decomposition in which all envy probabilities are at most
+$\frac12+\frac1{2\pi}$. The set of all probability distributions on the bijections is compact. A limit of these decompositions for a sequence $\eta\to0$ is a decomposition of $P$ with the same property.
+\end{proof}
+
+\section{Questions}
+
+\emph{What is the value of $\Lambda$?} We expect that it is $5/8$, and that the decomposition of maximum entropy already gives this bound. In a random search with up to eight agents, the largest envy probability in this decomposition was $0.592$. There may even be a sharper inequality. Let $\sigma$ and $\sigma'$ be two independent samples of this decomposition, and let $C$ be the event that $i$ and $j$ are in the same cycle of the permutation $\sigma^{-1}\sigma'$. One can exchange $\sigma$ and $\sigma'$ on one cycle without changing the joint distribution. This gives $\PP(C)=\alpha\beta/2\le\frac12$ and the simple bound
+$\PP(i\text{ envies }j)\le\frac12+\frac12\PP(C)\le\frac34$. In all our numerical tests, with $n\le6$, even $\PP(i\text{ envies }j)\le\frac12+\frac14\PP(C)$ was true. This would imply $\Lambda=5/8$. A proof has to use more than Alexandrov's inequality. The numbers $M_{ab}=\langle\mathbf e_a,\mathbf e_b\rangle$ also satisfy $M_{ab}M_{cd}\le M_{ac}M_{bd}+M_{ad}M_{bc}$ for different $a,b,c,d$, as one sees by superposing two assignments of the other $n-2$ agents. The circles for which Wirtinger's inequality is sharp lead to numbers like $1-\cos(\theta_a-\theta_b)$, which do not satisfy this.
+
+\emph{What is the smallest $n$ for which the conjecture fails?} It is between $5$ and $19$.
+
+\emph{Does the matrix of the probabilistic serial rule \cite{BM} always have an envy-free decomposition?} This was also asked in \cite{KSSY}, and Li, He and Li verified it for $n=5$. The matrix in Section~\ref{sec:example} does not come from this rule.
+
+\emph{How hard is it to compute $t^*(P)$ for SD-envy-free matrices, or to decide whether $t^*(P)\le1/2$?} This was asked in \cite[Section 8]{LHL}. If the conjecture were true, the second question would be trivial.
+
+\section{Programs}\label{sec:programs}
+
+Two programs in Python accompany this note. They need no packages, share no code and run in less than a minute. The program \file{verify.py} reads the example from \file{example.json}. It checks with whole numbers that the matrix is bistochastic and SD-envy-free, finds all ways to serve the main agents, and checks \eqref{eq:envy}, Table~\ref{tab:difference} and the bound
+$68/135$. It also checks the mean value in Section~\ref{sec:many} and tests every step of Section~\ref{sec:upper} on random examples. The program \file{second\_check.py} builds the example from its description in Section~\ref{sec:example} and solves the linear program for the smallest possible envy between the main agents with exact fractions. The value is $68/135$ again, so this bound cannot be improved by looking at the main agents only. The proofs above do not depend on the programs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BM}
+A. Bogomolnaia and H. Moulin, A new solution to the random assignment problem, \emph{J. Econ. Theory} \textbf{100} (2001), 295-328.
+\href{https://doi.org/10.1006/jeth.2000.2710}{doi:10.1006/jeth.2000.2710}.
+
+\bibitem{HLP}
+G. H. Hardy, J. E. Littlewood, and G. P\'olya, \emph{Inequalities}, 2nd ed., Cambridge University Press, 1952.
+
+\bibitem{Ho}
+W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13-30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{KSSY}
+Y. Kawase, W. Suksompong, H. Sumita, and Y. Yokoi, Decomposition envy-freeness in random assignment, \emph{Math. Social Sci.} \textbf{141} (2026), 102532.
+\href{https://doi.org/10.1016/j.mathsocsci.2026.102532}{doi:10.1016/j.mathsocsci.2026.102532}, \href{https://arxiv.org/abs/2604.16973}{arXiv:2604.16973}.
+
+\bibitem{LHL}
+K. Li, Y. He, and Q. Li, Envy-free decompositions of random assignments: settling four agents, and what lies beyond, preprint, version 1, 28 September 2026,
+\href{https://arxiv.org/abs/2609.35192v1}{arXiv:2609.35192v1}.
+
+\bibitem{Li}
+P. Li, The Alexandrov-Fenchel type inequalities, revisited, \emph{Comm. Anal. Geom.} \textbf{31} (2023), 1985-2012.
+\href{https://arxiv.org/abs/1710.00520}{arXiv:1710.00520}.
+
+\bibitem{LW}
+J. H. van Lint and R. M. Wilson, \emph{A Course in Combinatorics}, 2nd ed., Cambridge University Press, 2001.
+
+\end{thebibliography}
+
+\end{document}
