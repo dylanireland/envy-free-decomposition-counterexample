@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07608](https://hexagonmath.org/2612.07608).
 
 There are n people and n things, for example guests and hotel rooms. Everybody has an own order of preference and gets
 exactly one thing, by a lottery. The lottery is fair in this sense: for every person and every number k, nobody else has a
