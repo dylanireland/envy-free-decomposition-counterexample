@@ -58,7 +58,7 @@ They need Python 3.8 or later and no other packages, and each one takes a second
 The first program reads the example from [example.json](example.json) and checks with whole numbers that the lottery is fair and
 that the 13 chances of envy cannot all be small. The second program shares no code with the first one. It makes the example
 from the description in the note and finds the smallest possible largest chance of envy among the five main people: 68/135. Both also
-test the results for many people on small or random examples. They run on GitHub after every change. The proofs in the note
+test the results for many people on small or random examples. The proofs in the note
 do not depend on them.
 
 ## Where the question comes from
